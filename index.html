@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikhitha Malapula — AI Career Command Center</title>
+  <meta name="description" content="End-to-end resume analysis, 30 verified active India tech job openings, Top 10 priority rankings, tailored resume improvements, and LinkedIn outreach messages for Nikhitha Malapula." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">NM</div>
+          <div>
+            <h1 class="brand-title">Nikhitha Malapula</h1>
+            <p class="brand-sub">AI Job-Search Command Center · India · Verified Dec 22, 2026</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="status-pill">
+            <span class="dot"></span>
+            <span id="headerAppliedCount">0</span> / 30 Tracked
+          </div>
+          <button class="btn btn-secondary btn-sm" id="exportCsvBtn" type="button" title="Export filtered jobs to CSV">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="container nav-tabs" aria-label="Dashboard sections">
+        <button class="nav-tab active" data-tab="overview" type="button">Overview</button>
+        <button class="nav-tab" data-tab="jobs" type="button">All Jobs <span class="tab-badge" id="tabJobsBadge">30</span></button>
+        <button class="nav-tab" data-tab="top10" type="button">Top 10 &amp; Resume Fixes</button>
+        <button class="nav-tab" data-tab="outreach" type="button">Recruiter Messages <span class="tab-badge">5</span></button>
+        <button class="nav-tab" data-tab="profile" type="button">Resume Analysis</button>
+      </nav>
+    </header>
+
+    <main class="container main-content">
+      <!-- ==================== TAB 1: OVERVIEW ==================== -->
+      <section class="tab-panel active" id="panel-overview">
+        <!-- Hero Profile Card -->
+        <div class="hero-card">
+          <div class="hero-main">
+            <div class="eyebrow">B.Tech CSE 2027 (CGPA 8.64) · Diploma CE (CGPA 8.9)</div>
+            <h2 class="hero-heading">Strong Java + Spring Boot Backend Candidate Ready for 2027 Internships &amp; Entry-Level SDE Roles</h2>
+            <p class="hero-desc" id="heroSummary"></p>
+            <div class="hero-tags" id="heroTags"></div>
+          </div>
+          <div class="hero-score-box">
+            <div class="kpi-ring-wrap">
+              <svg viewBox="0 0 120 120" class="ring-svg">
+                <circle class="ring-bg" cx="60" cy="60" r="50" />
+                <circle class="ring-fg" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="47" />
+              </svg>
+              <div class="ring-label">
+                <span class="ring-num">85</span>
+                <span class="ring-cap">Profile Strength</span>
+              </div>
+            </div>
+            <p class="hero-score-note">Top 15% match for Java/Spring Boot &amp; 2027 SWE Intern tracks</p>
+          </div>
+        </div>
+
+        <!-- KPI Stats Row -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Verified Jobs</div>
+            <div class="kpi-value" id="kpiTotal">30</div>
+            <div class="kpi-meta">Live from official ATS portals</div>
+          </div>
+          <div class="kpi-card kpi-emerald">
+            <div class="kpi-label">Apply First</div>
+            <div class="kpi-value" id="kpiApplyFirst">9</div>
+            <div class="kpi-meta">Highest fit &amp; 2027 eligibility</div>
+          </div>
+          <div class="kpi-card kpi-indigo">
+            <div class="kpi-label">Good Match</div>
+            <div class="kpi-value" id="kpiGoodMatch">10</div>
+            <div class="kpi-meta">Strong stack &amp; early-career fit</div>
+          </div>
+          <div class="kpi-card kpi-amber">
+            <div class="kpi-label">Stretch Roles</div>
+            <div class="kpi-value" id="kpiStretch">11</div>
+            <div class="kpi-meta">Exact Java/Spring stack, 1–3+ yrs</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Avg Top 10 Fit</div>
+            <div class="kpi-value" id="kpiAvgTop10">88<span class="kpi-unit">/100</span></div>
+            <div class="kpi-meta">Ranked by fit, eligibility &amp; upside</div>
+          </div>
+        </div>
+
+        <!-- Top 5 Recommended Roles -->
+        <div class="section-block">
+          <div class="section-header">
+            <div>
+              <h3>Top 5 Recommended Target Roles</h3>
+              <p>Prioritized based on your skills, 2027 graduation timeline, project depth, and current India hiring demand.</p>
+            </div>
+          </div>
+          <div class="roles-grid" id="recommendedRolesGrid"></div>
+        </div>
+
+        <!-- Distribution Insights -->
+        <div class="two-col">
+          <div class="card">
+            <h3 class="card-title">Jobs by Location</h3>
+            <div id="locationChart" class="bar-chart"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Category Breakdown &amp; Strategy</h3>
+            <div id="categoryChart" class="bar-chart"></div>
+            <div class="strategy-note">
+              <strong>Recommended weekly cadence:</strong> Submit the <strong>Apply First</strong> roles immediately (especially Rubrik Winter Intern for Jan 2027 and Zycus 2027 Intern), tailor your resume with our Top 10 checklist, and send the 5 LinkedIn messages within 24 hours of applying.
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Preview of Top 10 Priority -->
+        <div class="section-block">
+          <div class="section-header">
+            <div>
+              <h3>Top 10 Priority Queue</h3>
+              <p>Click any role to inspect full match details, missing skills, and tailored resume improvements.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" data-goto-tab="top10">View All Resume Fixes →</button>
+          </div>
+          <div class="priority-table-wrap">
+            <table class="priority-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Role &amp; Company</th>
+                  <th>Location</th>
+                  <th>Experience</th>
+                  <th>Category</th>
+                  <th>Fit</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="overviewTop10Body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: ALL JOBS ==================== -->
+      <section class="tab-panel" id="panel-jobs">
+        <div class="section-header">
+          <div>
+            <h2>All Verified Openings (<span id="jobsVisibleCount">30</span> of 30)</h2>
+            <p>Every link was verified live directly against Greenhouse, Ashby, Lever, SmartRecruiters, Workday, SenseHQ, Oracle Careers, or Amazon Jobs.</p>
+          </div>
+          <label class="saved-toggle">
+            <input type="checkbox" id="savedOnlyToggle" />
+            <span>Saved / Applied only</span>
+          </label>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" placeholder="Search title, company, skill (e.g., Spring Boot, Angular, Intern, Pune)..." />
+          </div>
+          <div class="filter-controls">
+            <select id="filterCategory" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+              <option value="Apply First">Apply First</option>
+              <option value="Good Match">Good Match</option>
+              <option value="Stretch Role">Stretch Role</option>
+            </select>
+            <select id="filterCompany" aria-label="Filter by company">
+              <option value="all">All Companies</option>
+            </select>
+            <select id="filterLocation" aria-label="Filter by location">
+              <option value="all">All Locations</option>
+            </select>
+            <select id="filterExperience" aria-label="Filter by experience">
+              <option value="all">All Experience</option>
+            </select>
+            <select id="filterRole" aria-label="Filter by role type">
+              <option value="all">All Role Types</option>
+            </select>
+            <select id="sortBy" aria-label="Sort jobs">
+              <option value="fit-desc">Sort: Fit Score (High → Low)</option>
+              <option value="priority">Sort: Top 10 Priority First</option>
+              <option value="recent">Sort: Most Recently Posted</option>
+              <option value="company">Sort: Company (A–Z)</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" id="resetFiltersBtn" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="jobs-grid" id="jobsGrid"></div>
+        <div class="empty-state hidden" id="jobsEmptyState">
+          <p>No openings match your current filters.</p>
+          <button class="btn btn-secondary btn-sm" id="emptyResetBtn" type="button">Clear all filters</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: TOP 10 & RESUME FIXES ==================== -->
+      <section class="tab-panel" id="panel-top10">
+        <div class="section-header">
+          <div>
+            <h2>Top 10 Priority Jobs &amp; Tailored Resume Improvements</h2>
+            <p>Ranked by overall fit, tech stack overlap, 2027 eligibility, career upside, and interview conversion likelihood.</p>
+          </div>
+        </div>
+        <div class="top10-list" id="top10Container"></div>
+      </section>
+
+      <!-- ==================== TAB 4: RECRUITER MESSAGES ==================== -->
+      <section class="tab-panel" id="panel-outreach">
+        <div class="section-header">
+          <div>
+            <h2>Personalized LinkedIn Outreach Messages (Top 5)</h2>
+            <p>Concise, high-response notes customized with your real achievements — ready to copy and send after applying.</p>
+          </div>
+        </div>
+        <div class="callout-info">
+          <strong>Compliance Note:</strong> We intentionally excluded <strong>Secfix</strong> from LinkedIn outreach because their job description explicitly states: <em>"Please do not contact anyone at Secfix by email, phone, or LinkedIn about this role."</em> Apply strictly through their Ashby form.
+        </div>
+        <div class="outreach-list" id="outreachContainer"></div>
+      </section>
+
+      <!-- ==================== TAB 5: RESUME ANALYSIS ==================== -->
+      <section class="tab-panel" id="panel-profile">
+        <div class="section-header">
+          <div>
+            <h2>Deep Resume Analysis — Nikhitha Malapula</h2>
+            <p>Objective evaluation of your technical profile, differentiators, skill gaps, and positioning for the 2027 India job market.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3 class="card-title">Education &amp; Academic Trajectory</h3>
+            <div id="educationList" class="timeline-list"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Seniority &amp; Positioning</h3>
+            <div id="seniorityBox"></div>
+          </div>
+        </div>
+
+        <div class="card mt-20">
+          <h3 class="card-title">Skills &amp; Technical Expertise Matrix</h3>
+          <div class="skills-grid" id="skillsMatrix"></div>
+        </div>
+
+        <div class="two-col mt-20">
+          <div class="card">
+            <h3 class="card-title">Experience &amp; Open-Source Impact</h3>
+            <div id="experienceList" class="stack-list"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Key Projects Evaluated</h3>
+            <div id="projectsList" class="stack-list"></div>
+          </div>
+        </div>
+
+        <div class="two-col mt-20">
+          <div class="card card-accent-emerald">
+            <h3 class="card-title">Core Strengths &amp; Differentiators</h3>
+            <ul class="bullet-list" id="strengthsList"></ul>
+          </div>
+          <div class="card card-accent-amber">
+            <h3 class="card-title">Skill Gaps &amp; Action Plan</h3>
+            <ul class="bullet-list" id="gapsList"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>Prepared for <strong>Nikhitha Malapula</strong> · Verified Dec 22, 2026</span>
+        <span>All 30 listings sourced directly from official company career portals &amp; ATS boards.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-over Job Detail Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="drawer hidden" id="jobDrawer" aria-modal="true" role="dialog" aria-labelledby="drawerTitle">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-meta-row" id="drawerBadges"></div>
+        <h2 id="drawerTitle" class="drawer-title"></h2>
+        <p id="drawerCompany" class="drawer-company"></p>
+      </div>
+      <button class="icon-btn" id="drawerCloseBtn" type="button" aria-label="Close job details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer" id="drawerFooter"></div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
